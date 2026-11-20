@@ -2,7 +2,7 @@ return {
     "hrsh7th/nvim-cmp",
     dependencies = {
         "hrsh7th/cmp-nvim-lsp",
-        "hrsh7th/cmp-nvim-lsp-signature-help",
+        "hrsh7th/cmp-nvim-lsp-signature-help", -- function signatures
         "hrsh7th/cmp-buffer", -- nvim-cmp source for words from the current buffer
 		"hrsh7th/cmp-path", -- nvim-cmp source for filesystem paths
         "hrsh7th/cmp-nvim-lsp-signature-help", -- function signatures
@@ -47,6 +47,13 @@ return {
                 ["<Tab>"] = vim.schedule_wrap(function(fallback)
                     if cmp.visible() and has_words_before() then
                         cmp.select_next_item({ behavior = cmp.SelectBehavior.Select })
+                    else
+                        fallback()
+                    end
+                end),
+                ["<S-Tab>"] = vim.schedule_wrap(function(fallback)
+                    if cmp.visible() then
+                        cmp.select_prev_item({ behavior = cmp.SelectBehavior.Select })
                     else
                         fallback()
                     end

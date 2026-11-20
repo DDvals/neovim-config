@@ -57,7 +57,7 @@ vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
 -- Alternative navigation (more intuitive)
 vim.keymap.set("n", "<leader>tn", ":tabn<CR>", { desc = "Next tab" })
-vim.keymap.set("n", "<leader>tp", ":tabp<CR>", { desc = "Next tab" })
+vim.keymap.set("n", "<leader>tp", ":tabp<CR>", { desc = "Previous tab" })
 vim.keymap.set("n", "<leader>tnw", ":tabnew<CR>", { desc = "New tab" })
 vim.keymap.set("n", "<leader>tx", ":tabclose<CR>", { desc = "Close tab" })
 
