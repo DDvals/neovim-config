@@ -1,0 +1,3 @@
+# Normalize line endings: LF everywhere (Linux and Windows)
+# Neovim handles LF files fine on Windows; CRLF would break shell scripts.
+* text=auto eol=lf
