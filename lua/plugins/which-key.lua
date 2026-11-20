@@ -1,7 +1,9 @@
 return {
   "folke/which-key.nvim",
+  -- Icon provider: nvim-web-devicons only (mini.icons removed to avoid
+  -- loading two icon libraries; which-key falls back to it automatically).
+  -- nvim-web-devicons is already a hard dependency of bufferline.nvim.
   dependencies = {
-    "echasnovski/mini.icons",
     "nvim-tree/nvim-web-devicons",
   },
   event = "VeryLazy",
