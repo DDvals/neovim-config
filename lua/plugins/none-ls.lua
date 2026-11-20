@@ -7,9 +7,7 @@ return {
         local null_ls = require("null-ls")
         null_ls.setup({
             sources = {
-                null_ls.builtins.formatting.stylua,
-                --null_ls.builtins.formatting.prettier,
-                --null_ls.builtins.code_actions.ts_node_action,
+                -- Formatting is handled by conform.nvim (see formatter.lua)
                 null_ls.builtins.code_actions.refactoring,
                 --null_ls.builtins.completion.spell,
                 --null_ls.builtins.diagnostics.codespell,
@@ -23,6 +21,5 @@ return {
                 require("none-ls.code_actions.eslint_d"),
             },
         })
-        vim.keymap.set("n", "<leader>gf", vim.lsp.buf.format, { desc = "LSP format" })
     end,
 }
