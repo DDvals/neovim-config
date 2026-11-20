@@ -24,6 +24,7 @@ local function FloatingTerminal()
 		terminal_state.buf = vim.api.nvim_create_buf(false, true)
 		-- Set buffer options for better terminal experience
 		vim.bo[terminal_state.buf].bufhidden = "hide"
+		terminal_state.leave_aucmd = nil
 	end
 
 	-- Calculate window dimensions
@@ -79,16 +80,21 @@ local function FloatingTerminal()
 	terminal_state.is_open = true
 	vim.cmd("startinsert")
 
-	-- Set up auto-close on buffer leave
-	vim.api.nvim_create_autocmd("BufLeave", {
+	-- Auto-close when focus leaves the terminal buffer. Re-attached on every
+	-- open so it can't go stale (a `once = true` autocmd would stop working
+	-- after the first leave/hide cycle).
+	if terminal_state.leave_aucmd then
+		vim.api.nvim_del_autocmd(terminal_state.leave_aucmd)
+	end
+	terminal_state.leave_aucmd = vim.api.nvim_create_autocmd("BufLeave", {
 		buffer = terminal_state.buf,
 		callback = function()
 			if terminal_state.is_open and vim.api.nvim_win_is_valid(terminal_state.win) then
 				vim.api.nvim_win_close(terminal_state.win, false)
-				terminal_state.is_open = false
 			end
+			terminal_state.is_open = false
+			terminal_state.leave_aucmd = nil
 		end,
-		once = true,
 	})
 end
 
@@ -97,15 +103,25 @@ local function CloseFloatingTerminal()
 	if terminal_state.is_open and vim.api.nvim_win_is_valid(terminal_state.win) then
 		vim.api.nvim_win_close(terminal_state.win, false)
 		terminal_state.is_open = false
+		if terminal_state.leave_aucmd then
+			vim.api.nvim_del_autocmd(terminal_state.leave_aucmd)
+			terminal_state.leave_aucmd = nil
+		end
 	end
 end
 
 -- Key mappings
 vim.keymap.set("n", "<leader>t", FloatingTerminal, { noremap = true, silent = true, desc = "Toggle floating terminal" })
 vim.keymap.set("t", "<Esc>", function()
-	if terminal_state.is_open then
+	-- Only close the floating terminal when the focus is actually inside it;
+	-- otherwise just escape to normal terminal mode (used by any :term buffer).
+	if terminal_state.is_open and vim.api.nvim_get_current_win() == terminal_state.win then
 		vim.api.nvim_win_close(terminal_state.win, false)
 		terminal_state.is_open = false
+		if terminal_state.leave_aucmd then
+			vim.api.nvim_del_autocmd(terminal_state.leave_aucmd)
+			terminal_state.leave_aucmd = nil
+		end
 	else
 		vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<C-\\><C-n>", true, false, true), "n", true)
 	end

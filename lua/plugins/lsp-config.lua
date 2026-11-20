@@ -11,12 +11,24 @@ return {
 			require("mason-lspconfig").setup({
 				ensure_installed = {
 					"lua_ls",
-					"stylua",
 					"ts_ls",
 					"clangd",
 					"jsonls",
 					"terraformls",
 				},
+			})
+		end,
+	},
+	{
+		-- Installs non-LSP tools (formatters, e.g. stylua) through Mason
+		"WhoIsSethDaniel/mason-tool-installer.nvim",
+		dependencies = { "williamboman/mason.nvim", "williamboman/mason-lspconfig.nvim" },
+		config = function()
+			require("mason-tool-installer").setup({
+				ensure_installed = {
+					"stylua",
+				},
+				run_on_start = false, -- don't run on every startup; upgrades with :MasonToolsUpdateSync
 			})
 		end,
 	},

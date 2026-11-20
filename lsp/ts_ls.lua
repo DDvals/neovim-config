@@ -8,12 +8,16 @@ return {
 		},
     settings = {
         typescript = {
-            indentStyle = "space",
-            indentSize = 4,
+            format = {
+                indentStyle = "space",
+                indentSize = 4,
+            },
         },
         javascript = {
-            indentStyle = "space",
-            indentSize = 4,
+            format = {
+                indentStyle = "space",
+                indentSize = 4,
+            },
         },
     },
 }

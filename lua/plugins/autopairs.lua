@@ -5,7 +5,7 @@ return {
         local autopairs = require("nvim-autopairs")
         autopairs.setup({
             check_ts = true,
-            map_cr = false, -- handled manually in nvim-cmp CR mapping
+            map_cr = true, -- smart newline between pairs; CR still confirms via nvim-cmp when the menu is open
         })
 
         -- Integration with nvim-cmp
