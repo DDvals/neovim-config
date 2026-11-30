@@ -76,6 +76,9 @@ vim.keymap.set("n", "<leader>t<", ":tabmove -1<CR>", { desc = "Move tab left" })
 vim.keymap.set("n", "<C-h>", ":bp<CR>", { desc = "Previous buffer" })
 vim.keymap.set("n", "<C-l>", ":bn<CR>", { desc = "Next buffer" })
 
+-- File manager
+vim.keymap.set("n", "<leader>fm", ":Ex<CR>", { desc = "Open file manager" })
+
 -- =============================
 -- Functions
 -- =============================
