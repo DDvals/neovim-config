@@ -9,13 +9,13 @@ return {
     settings = {
         typescript = {
             format = {
-                indentStyle = "space",
+                convertTabsToSpaces = true,
                 indentSize = 4,
             },
         },
         javascript = {
             format = {
-                indentStyle = "space",
+                convertTabsToSpaces = true,
                 indentSize = 4,
             },
         },
